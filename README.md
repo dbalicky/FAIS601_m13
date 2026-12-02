@@ -170,10 +170,59 @@ urllib3            2.3.0     2.8.0      wheel
 uvicorn            0.34.0    0.55.0     wheel
 ```
 
-## Commit and Push Workflow Changes
+### Commit and Push Workflow Changes
 
 ```bash
 git add .
 git commit -m 'updated workflow configuration'
+git push
+```
+
+## Resolve Workflow Test Failures
+
+### Reported aioredis errors
+
+```txt
+>   class TimeoutError(asyncio.TimeoutError, builtins.TimeoutError, RedisError):
+E   TypeError: duplicate base class TimeoutError
+
+...
+
+FAILED tests/integration/test_user_auth.py::test_password_hashing - TypeError: duplicate base class TimeoutError
+FAILED tests/integration/test_user_auth.py::test_user_registration - TypeError: duplicate base class TimeoutError
+FAILED tests/integration/test_user_auth.py::test_duplicate_user_registration - TypeError: duplicate base class TimeoutError
+FAILED tests/integration/test_user_auth.py::test_user_authentication - TypeError: duplicate base class TimeoutError
+FAILED tests/integration/test_user_auth.py::test_user_last_login_update - TypeError: duplicate base class TimeoutError
+FAILED tests/integration/test_user_auth.py::test_unique_email_username - TypeError: duplicate base class TimeoutError
+FAILED tests/integration/test_user_auth.py::test_token_creation_and_verification - TypeError: duplicate base class TimeoutError
+FAILED tests/integration/test_user_auth.py::test_authenticate_with_email - TypeError: duplicate base class TimeoutError
+```
+
+### Replace aioredis with redis
+
+**In requirements.txt:**
+
+```txt
+# remove aioredis==2.0.1
+redis==8.2.0
+```
+
+```bash
+pip uninstall aioredis
+pip install -r requirements.txt
+pip check
+```
+
+### Update import in app/auth/redis.py
+
+```py
+import redis.asyncio as aioredis
+```
+
+### Commit and push changes
+
+```bash
+git add .
+git commit -m 'replaced aioredis with redis for Python 3.11 compatibility'
 git push
 ```
