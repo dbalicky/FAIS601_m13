@@ -1,4 +1,4 @@
-# # Setup
+# Setup
 
 ## Create project directory and clone project
 
@@ -57,7 +57,7 @@ source venv/bin/activate
 ```bash
 git init
 
-git remote add origin git@github.com:dbalicky/FAIS601_m12.git
+git remote add origin git@github.com:dbalicky/FAIS601_m13.git
 # or git remote set-url origin git@github.com:dbalicky/FAIS601_m12.git
 ```
 
@@ -69,4 +69,111 @@ git add .
 git commit -m 'Initial commit'
 
 git push -u origin main
+```
+
+# Establish Working CI pipeline
+
+## Update versions in test.yml
+
+### Set Ubuntu version
+
+```yml
+runs-on: ubuntu-24.04
+```
+
+### Set Postgres version
+
+```yml
+image: postgres:17
+```
+
+### Set python-version
+
+```yml
+python-version: '3.11.15'
+```
+
+## Install and Verify Dependencies
+
+### Install project dependencies
+
+```bash
+# Update pip with python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### Verify dependency compatibility
+
+```bash
+pip check
+```
+
+### Check for outdated dependencies
+
+```bash
+pip list --outdated
+```
+
+**Output:**
+
+```txt
+Package            Version   Latest     Type
+------------------ --------- ---------- -----
+annotated-types    0.7.0     0.8.0      wheel
+anyio              4.8.0     4.16.0     wheel
+certifi            2025.1.31 2026.11.20 wheel
+cffi               1.17.1    2.1.1      wheel
+charset-normalizer 3.4.1     3.5.3      wheel
+click              8.1.8     8.5.1      wheel
+coverage           7.6.11    7.18.0     wheel
+cryptography       44.0.0    51.0.0     wheel
+dnspython          2.7.0     2.9.2      wheel
+ecdsa              0.19.0    0.19.2     wheel
+email_validator    2.2.0     2.4.0      wheel
+exceptiongroup     1.2.2     1.3.2      wheel
+Faker              36.1.0    40.63.0    wheel
+fastapi            0.115.8   0.165.0    wheel
+greenlet           3.1.1     3.5.6      wheel
+h11                0.14.0    0.16.0     wheel
+httpcore           1.0.7     1.0.9      wheel
+httpx              0.28.1    0.29.0     wheel
+idna               3.10      3.20       wheel
+iniconfig          2.0.0     2.3.1      wheel
+Jinja2             3.1.5     3.1.6      wheel
+MarkupSafe         3.0.2     3.0.4      wheel
+packaging          24.2      26.4       wheel
+passlib            1.7.4     1.9.5      wheel
+playwright         1.50.0    1.65.3     wheel
+pluggy             1.5.0     1.7.0      wheel
+psycopg2-binary    2.9.10    2.9.13     wheel
+pyasn1             0.6.1     0.6.5      wheel
+pycparser          2.22      3.12       wheel
+pydantic           2.10.6    2.14.4     wheel
+pydantic_core      2.27.2    2.50.5     wheel
+pydantic-settings  2.7.1     2.16.3     wheel
+pyee               12.1.1    13.0.1     wheel
+pytest             8.3.4     9.2.0      wheel
+pytest-cov         6.0.0     7.1.0      wheel
+python-dotenv      1.0.1     1.2.4      wheel
+python-jose        3.3.0     3.5.0      wheel
+python-multipart   0.0.20    0.0.34     wheel
+requests           2.32.3    2.34.2     wheel
+rsa                4.9       4.9.1      wheel
+setuptools         79.0.1    84.2.1     wheel
+SQLAlchemy         2.0.38    2.1.9      wheel
+starlette          0.45.3    1.10.0     wheel
+tenacity           9.0.0     9.2.1      wheel
+tomli              2.2.1     2.5.0      wheel
+typing_extensions  4.12.2    4.16.0     wheel
+tzdata             2025.1    2026.6     wheel
+urllib3            2.3.0     2.8.0      wheel
+uvicorn            0.34.0    0.55.0     wheel
+```
+
+## Commit and Push Workflow Changes
+
+```bash
+git add .
+git commit -m 'updated workflow configuration'
+git push
 ```
