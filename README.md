@@ -226,3 +226,30 @@ git add .
 git commit -m 'replaced aioredis with redis for Python 3.11 compatibility'
 git push
 ```
+
+# Verify Working Security and Vulnerability Workflow
+
+## Fix Docker Image Build Failure
+
+### Reported error
+
+```txt
+ERROR: Could not find a version that satisfies the requirement redis==8.2.0
+ERROR: No matching distribution found for redis==8.2.0
+```
+
+### Update Python version in Dockerfile
+
+**Match python version in the working virtual environment**
+
+```dockerfile
+FROM python:3.11-slim
+```
+
+### Commit and push changes
+
+```bash
+git add .
+git commit -m 'updated Dockefile Python version to 3.11-slim'
+git push
+```
