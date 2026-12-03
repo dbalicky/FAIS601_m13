@@ -415,3 +415,31 @@ git add .
 git commit -m 'implemented VEX for setuptools false positive'
 git push
 ```
+
+### VEX implementation results
+
+Implementing a VEX document did not resolve the
+remaining setuptools vulnerability.
+
+### Remove pip from runtime Docker image
+
+Remove pip to eliminate its bundled dependency metadata without excluding anything from the Trivy vulnerability scan.
+
+**Update Dockerfile:**
+
+```dockerfile
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt && \
+    python -m pip check && \
+    python -m pip uninstall -y pip
+```
+
+**Remove the unsuccessful VEX configuration from test.yml.**
+
+### Commit and push changes
+
+```bash
+git add .
+git commit -m 'removed pip from runtime image to resolve vendored dependency finding'
+git push
+```
