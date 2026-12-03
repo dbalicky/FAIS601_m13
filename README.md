@@ -460,7 +460,7 @@ setuptools: 84.2.1
 /usr/local/lib/python3.11/site-packages/cryptography-50.0.0.dist-info/sboms/sbom.json
 ```
 
-Final security scan resulted in 0 HIGH and 9 CRITICAL vulnerabilites.
+Final security scan resulted in 0 HIGH and 0 CRITICAL vulnerabilites.
 
 # Docker Deployment
 
@@ -529,5 +529,64 @@ pytest
 ```bash
 git add .
 git commit -m 'configured Docker repository with correct tags, build and tested image, and updated documentation'
+git push
+```
+
+# Final Tests and Verifications
+
+## Fix Internal Server Errors
+
+Internal server errors when opening localhost:8000, localhost:8000/register, and localhost:8000/login.
+
+### Inspect Docker container logs
+
+```bash
+docker compose logs --tail=100 web
+```
+
+**Reported errors:**
+
+```txt
+File "/app/app/main.py", line 48, in read_index
+    return templates.TemplateResponse("index.html", {"request": request})
+
+TypeError: unhashable type: 'dict'
+```
+
+### Update TemplateResponse syntax in app/main.py
+
+The updated Starlette version requires a different TemplateResponse argument structure.
+
+**Replace:**
+
+```py
+return templates.TemplateResponse("index.html", {"request": request})
+```
+
+**With:**
+
+```py
+return templates.TemplateResponse(request=request, name="index.html")
+```
+
+Apply changes to home, login, register, and dashboard routes using:
+- name="login.html" for login
+- name="register.html" for register
+- name="dashboard.html" for dashboard
+
+### Rebuild Docker container and verify status
+
+```bash
+docker compose up --build -d
+docker compose ps
+```
+
+Verified that all 4 pages load without internal server errors.
+
+### Commit and push changes
+
+```bash
+git add .
+git commit -m 'fixed frontend template rendering errors'
 git push
 ```
