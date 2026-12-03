@@ -58,7 +58,7 @@ source venv/bin/activate
 git init
 
 git remote add origin git@github.com:dbalicky/FAIS601_m13.git
-# or git remote set-url origin git@github.com:dbalicky/FAIS601_m12.git
+# or git remote set-url origin git@github.com:dbalicky/FAIS601_m13.git
 ```
 
 ### Initial commit and push
@@ -441,5 +441,93 @@ RUN pip install --no-cache-dir -r requirements.txt && \
 ```bash
 git add .
 git commit -m 'removed pip from runtime image to resolve vendored dependency finding'
+git push
+```
+
+## Verify Successful Security Workflow
+
+Removing pip from the finished Docker image resolved the remaining setuptools vulnerability reported by Trivy.
+
+The testing and security workflows completed successfully without needing to exclude any SBOM file.
+
+### Result from verification step for installed Docker dependencies
+
+```txt
+Run docker run --rm app:test python --version
+Python 3.11.18
+setuptools: 84.2.1
+/usr/local/lib/python3.11/site-packages/cryptography-50.0.0.dist-info/sboms
+/usr/local/lib/python3.11/site-packages/cryptography-50.0.0.dist-info/sboms/sbom.json
+```
+
+Final security scan resulted in 0 HIGH and 9 CRITICAL vulnerabilites.
+
+# Docker Deployment
+
+## Docker Hub Repository Configuration
+
+### Create Docker Repository
+
+Create the dbal7/fais601_m13 repository in Docker hub.
+
+Copy personal access tokens from Docker hub to DOCKERHUB_USERNAME and DOCKERHUB_TOKEN secrets in Actions secrets and variables in GitHub repository.
+
+### Update Docker tags in test.yml
+
+```yml
+tags: |
+  dbal7/fais601_m13:latest
+  dbal7/fais601_m13:${{ github.sha }}
+platforms: linux/amd64,linux/arm64
+cache-from: type=registry,ref=dbal7/fais601_m13:cache
+cache-to: type=inline,mode=max
+```
+
+## Build and Deploy Docker Image
+
+### Build and test containers
+
+```bash
+docker compose up --build -d
+docker compose ps
+```
+
+### Verify image successfully created
+
+```bash
+docker images
+```
+
+### Tag local Docker image
+
+```bash
+docker tag a13-web:latest dbal7/fais601_m13:latest
+```
+
+### Push image to Docker
+
+```bash
+docker push dbal7/fais601_m13:latest
+```
+
+## Test and Push Changes
+
+### Perform Pytest
+
+```bash
+pytest
+```
+
+**Result:**
+
+```txt
+99 passed, 1 skipped in 6.25s
+```
+
+### Commit and Push Changes
+
+```bash
+git add .
+git commit -m 'configured Docker repository with correct tags, build and tested image, and updated documentation'
 git push
 ```

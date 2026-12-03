@@ -106,8 +106,8 @@ jobs:
         with:
           push: true
           tags: |
-            kaw393939/601_module9:latest
-            kaw393939/601_module9:${{ github.sha }}
+            dbal7/fais601_m13:latest
+            dbal7/fais601_m13:${{ github.sha }}
           platforms: linux/amd64,linux/arm64
-          cache-from: type=registry,ref=kaw393939/601_module9:cache
+          cache-from: type=registry,ref=dbal7/fais601_m13:cache
           cache-to: type=inline,mode=max
