@@ -307,3 +307,49 @@ git add .
 git commit -m 'resolved trivy security vulnerabilities'
 git push
 ```
+
+## Investigate Remaining Trivy Vulnerabilities
+
+Despite updating vulnerable dependencies and verifying compatibility, trivy security scan keeps displaying vulnerabilities.
+
+### Create .dockerignore file
+
+```txt
+venv/
+.git/
+.github/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+.python-version
+.vscode/
+```
+
+### Verify installed dependencies within Docker image
+
+Add the following after security job in test.yml, after building Docker image and before running Trivy.
+
+```yml
+- name: Verify installed Docker dependencies
+  run: |
+    docker run --rm app:test python --version
+    docker run --rm app:test python -m pip check
+    docker run --rm app:test python -m pip show setuptools
+    docker run --rm app:test python -m pip list
+    docker run --rm app:test sh -c 'find /usr/local/lib -iname "*sbom*" -o -iname "*.cdx.json"'
+```
+
+This verifies the actual dependency versions installed within Docker image and checks for embedded SBOM files.
+
+### Commit and push changes
+
+```bash
+git add .
+git commit -m 'added .dockerignore file and test to verify docker dependencies'
+git push
+```

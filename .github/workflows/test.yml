@@ -70,6 +70,14 @@ jobs:
       
       - name: Build image
         run: docker build -t app:test .
+
+      - name: Verify installed Docker dependencies
+        run: |
+          docker run --rm app:test python --version
+          docker run --rm app:test python -m pip check
+          docker run --rm app:test python -m pip show setuptools
+          docker run --rm app:test python -m pip list
+          docker run --rm app:test sh -c 'find /usr/local/lib -iname "*sbom*" -o -iname "*.cdx.json"'
       
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
