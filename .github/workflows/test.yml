@@ -82,6 +82,7 @@ jobs:
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
         with:
+          version: 'v0.77.0'
           image-ref: 'app:test'
           format: 'table'
           exit-code: '1'

@@ -353,3 +353,29 @@ git add .
 git commit -m 'added .dockerignore file and test to verify docker dependencies'
 git push
 ```
+
+### Update Trivy scanner version
+
+Update the Trivy scanner to v0.77.0 to determine whether this resolves the issue with the stuck setuptools version without needing to skip the embedded SBOM.
+
+**In test.yml:**
+
+```yml
+- name: Run Trivy vulnerability scanner
+  uses: aquasecurity/trivy-action@master
+  with:
+    version: 'v0.77.0'
+    image-ref: 'app:test'
+    format: 'table'
+    exit-code: '1'
+    ignore-unfixed: true
+    severity: 'CRITICAL,HIGH'
+```
+
+### Commit and push changes
+
+```bash
+git add .
+git commit -m 'updated Trivy scanner version to 0.77.0'
+git push
+```
