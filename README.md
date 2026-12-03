@@ -379,3 +379,39 @@ git add .
 git commit -m 'updated Trivy scanner version to 0.77.0'
 git push
 ```
+
+### Trivy scanner update results
+
+Updating the Trivy scanner version to v0.77.0 did not resolve the issue and kept detecting setuptools version 70.3.0 despite confirming that setuptools 84.2.1 is installed. 
+
+### Implement Vulnerability Exploitability eXchange (VEX)
+
+Create a vex.json file in the root project directory
+to document CVE-2025-47273 as not applicable to pip's
+vendored setuptools component.
+
+The vulnerable code is not present in pip's vendored
+implementation, as documented in the following discussion:
+
+https://github.com/aquasecurity/trivy/discussions/11031
+
+### Configure Trivy to utilize VEX
+
+Add the following environmental variables to the Trivy vulnerability scanner step in test.yml:
+
+```yml
+env:
+  TRIVY_VEX: "vex.json"
+  TRIVY_SHOW_SUPPRESSED: "true"
+```
+
+This preserves SBOM scanning while documenting the
+specific non-applicable vulnerability.
+
+### Commit and push changes
+
+```bash
+git add .
+git commit -m 'implemented VEX for setuptools false positive'
+git push
+```

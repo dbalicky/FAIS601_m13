@@ -81,6 +81,9 @@ jobs:
       
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
+        env:
+          TRIVY_VEX: "vex.json"
+          TRIVY_SHOW_SUPPRESSED: "true"
         with:
           version: 'v0.77.0'
           image-ref: 'app:test'
