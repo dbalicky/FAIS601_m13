@@ -253,3 +253,57 @@ git add .
 git commit -m 'updated Dockefile Python version to 3.11-slim'
 git push
 ```
+
+## Update Vulnerable Dependencies
+
+### Trivy security scan results
+
+Security scan reported 32 vulnerabilities:
+- 28 HIGH
+- 4 CRITICAL
+
+### Update following versions in requirements.txt
+
+```txt
+anyio==4.14.2
+certifi==2026.10.18
+cffi==2.0.0
+cryptography==50.0.0
+dnspython==2.9.2
+fastapi==0.165.0
+h11==0.16.0
+httpcore==1.0.9
+pyasn1==0.6.5
+python-jose==3.5.0
+python-multipart==0.0.30
+starlette>=1.3.1
+urllib3==2.8.0
+```
+
+### Update setuptools version install in Dockerfile
+
+```dockerfile
+RUN python -m pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" wheel
+```
+
+### Verify dependency compatibility
+
+```bash
+pip install --dry-run -r requirements.txt
+pip install -r requirements.txt
+pip check
+```
+
+**Output:**
+
+```txt
+No broken requirements found.
+```
+
+### Commit and push updates
+
+```bash
+git add .
+git commit -m 'resolved trivy security vulnerabilities'
+git push
+```
